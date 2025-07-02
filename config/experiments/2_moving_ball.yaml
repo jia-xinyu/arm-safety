@@ -1,0 +1,23 @@
+# [ICRA 2025] Dynamic obstacles (a moving ball)
+
+if_curve: 1   # check if use curves
+
+name_1:   "ball"
+size_1:   [0.16, 0.16, 0.16]  # diameter
+oxyz_1:   [0.1, 0.5, 0.6]     # initial position (sim, dynamic)
+color_1:  [1, 0.8, 0, 0.8]    # transpency, r, g, b
+shape_1:  1                   # 1-sphere, 2-cube, 3-cylinder
+if_obs_1: 1                   # 1-control, 0-no control
+
+if_dyn_1:   1                 # 1-dynamic, 0-static
+target_1:   [0.1, 0.2, 0.6]   # final position (sim)
+velocity_1: [0, -0.002, 0]    # moving velocity (sim)
+tstart_1:   8                 # start time (sim)
+
+curve_type: 1       # circle (1)
+lxy: [0.1, 0.2]     # size (sim 0.2; hw 0.3)
+pxyz: [0.55, 0, 0.3] # origin position
+t_lap: 15           # lap time 
+num_lap: 3          # number of laps
+q_0: [0, 10, 0, -110, 0, 120, 45]
+t_0: 2              # time from q_0 to starting point

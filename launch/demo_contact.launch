@@ -1,0 +1,5 @@
+<launch>
+  <!-- Run controllers (sim) -->
+  <node name="nus_contact" pkg="arm-safety" type="sim_contact" output="screen"/>
+  
+</launch>

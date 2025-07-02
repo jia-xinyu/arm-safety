@@ -1,0 +1,30 @@
+# Multiple obstacles (3 balls)
+
+q_0: [-25, 30, 0, -60, 0, 90, -75]
+
+q_1: [25, 30, 0, -60, 0, 90, -15]
+t_1: 10
+
+q_2: [-25, 30, 0, -60, 0, 90, -75]
+t_2: 10
+
+name_1:   "ball1"
+size_1:   [0.2, 0.2, 0.2]     # diameter
+oxyz_1:   [0.65, -0.1, 0.4]
+color_1:  [1, 0, 0, 1]        # transpency, r, g, b
+shape_1:  1                   # 1-sphere, 2-cube, 3-cylinder
+if_obs_1: 1                   # 1-control, 0-no control
+
+name_2:   "ball2"
+size_2:   [0.2, 0.2, 0.2]     # diameter
+oxyz_2:   [0.65, 0.1, 0.4]
+color_2:  [1, 0, 0, 1]        # transpency, r, g, b
+shape_2:  1                   # 1-sphere, 2-cube, 3-cylinder
+if_obs_2: 1                   # 1-control, 0-no control
+
+name_3:   "ball3"
+size_3:   [0.2, 0.2, 0.2]     # diameter
+oxyz_3:   [0.5, 0, 0.4]
+color_3:  [1, 0, 0, 1]        # transpency, r, g, b
+shape_3:  1                   # 1-sphere, 2-cube, 3-cylinder
+if_obs_3: 1                   # 1-control, 0-no control

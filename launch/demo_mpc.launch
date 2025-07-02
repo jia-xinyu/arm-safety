@@ -1,0 +1,16 @@
+<launch>
+  <!-- Run mpc in gazebo (sim) or on hardware (hw) -->
+  <arg name="hw" default="false"/>
+  <arg name="robot_ip" default="192.168.100.3"/>
+  <arg name="traj" default="0_evaluation"/>
+  
+  <!-- Load control parameters -->
+  <param if="$(arg hw)" name="if_use_hw" value="true"/>    <!-- Add a parameter -->
+  <rosparam file="$(find arm-safety)/config/hw_sim_mpc.yaml" command="load"/>
+
+  <!-- Load trajectories -->
+  <rosparam file="$(find arm-safety)/config/experiments/$(arg traj).yaml" command="load"/>
+  
+  <!-- Run controllers -->
+  <node name="nus_mpc" pkg="arm-safety" type="NUSmain" output="screen" args="$(arg robot_ip)"/>
+</launch>

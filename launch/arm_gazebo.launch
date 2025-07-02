@@ -1,0 +1,12 @@
+<launch>
+  <!-- Run Gazebo -->
+  <include file="$(find panda_gazebo)/launch/panda_world.launch">
+    <arg name="gui" value="false" />
+  </include>
+
+  <!-- Run RViz -->
+  <node name="$(anon rviz)" pkg="rviz" type="rviz" respawn="false"
+    args="-d $(find arm-safety)/config/rviz_configs_motion.rviz" output="screen">
+  </node>
+
+</launch>

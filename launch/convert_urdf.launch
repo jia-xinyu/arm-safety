@@ -1,0 +1,22 @@
+<launch>
+  <!-- Load gripper -->
+  <arg name="load_gripper" default="true"/> 
+
+  <!-- This argument dictates whether gazebo should be launched in this file -->
+  <arg name="load_gazebo" default="true"/>
+
+  <!-- Load paramters-->
+  <rosparam command="load" file="$(find panda_gazebo)/config/robot_details.yaml"/>
+  
+  <!-- Save the output URDF and SRDF -->
+  <group if="$(eval arg('load_gripper') == true)">
+    <node name="save_urdf_for_gazebo" pkg="xacro" type="xacro" 
+          args="$(find franka_panda_description)/robots/panda_arm_hand.urdf.xacro 
+                load_gripper:=$(arg load_gripper) load_gazebo:=$(arg load_gazebo) -o 
+                $(find arm-safety)/robot/panda_arm_hand.urdf" output="screen" />
+    <node name="save_srdf_for_moveit" pkg="xacro" type="xacro" 
+          args="$(find panda_moveit_config)/config/panda_arm_hand.srdf.xacro -o 
+                $(find arm-safety)/robot/panda_arm_hand.srdf" output="screen" />
+  </group>
+
+</launch>

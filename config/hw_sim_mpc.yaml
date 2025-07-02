@@ -1,0 +1,177 @@
+# MPC parameters (hardware / simulation)
+# !!!!!! DO NOT use exponential expression, such as 1e-2 !!!!!!
+
+solver_type: 4    # admmMPC (1), fddpMPC (2), dynMPC (3), safeKinMPC (4), kinMPC (5), safeIK (6)
+dtMPC: 0.05       # MPC/IK frequency (0.05 - MPC; 0.02 - IK)
+dt: 0.001         # low-level control frequency (torque mode)
+
+# -------------------- [1] MPC (planning - Dyn, ADMM) --------------------
+admm_N: 30
+
+# Qe weights = (EE pos, EE ori)
+admm_pos: [1, 1, 1]
+admm_ori: [1, 1, 1]
+
+# Qc weights = (EE force, EE torque)
+admm_fxyz: [0, 0, 0]
+admm_txyz: [0, 0, 0]
+
+# Qs weights = q_smooth
+admm_Qs: 0.01
+
+# Qef weights = (EE pos, EE ori)
+admm_pos_f: [10, 10, 10]
+admm_ori_f: [10, 10, 10]
+
+# Qcf weights = (EE force, EE torque)
+admm_fxyz_f: [0, 0, 0]
+admm_txyz_f: [0, 0, 0]
+
+# Qsf weights = q_smooth
+admm_Qsf: 0
+
+# R weights = tau (1e-9)
+admm_R: 0.000000001
+
+# Convergence
+admm_sigma: 2
+th_primal : 0.02   # 0.02, 0.003
+th_dual   : 0.001
+admm_iter : 100
+admm_print: 1
+
+# -------------------- [2] MPC (planning - Dyn, FDDP) --------------------
+fddp_N: 10
+
+# Qe weights = (EE pos, EE ori)
+fddp_pos: [1, 1, 1]
+fddp_ori: [1, 1, 1]
+
+# Qc weights = (EE force, EE torque)
+fddp_fxyz: [0, 0, 0]
+fddp_txyz: [0, 0, 0]
+
+# Qs weights = q_smooth
+fddp_Qs: 0.01
+
+# Qef weights = (EE pos, EE ori)
+fddp_pos_f: [1, 1, 1]
+fddp_ori_f: [1, 1, 1]
+
+# Qcf weights = (EE force, EE torque)
+fddp_fxyz_f: [0, 0, 0]
+fddp_txyz_f: [0, 0, 0]
+
+# Qsf weights = q_smooth
+fddp_Qsf: 0.01
+
+# R weights = tau (1e-9)
+fddp_R: 0.000000001
+
+# Inequality constraints
+weight_limit    : 100
+weight_obstacle : 10    # 3 - 10
+
+# -------------------- [3] MPC (tracking - Dyn) --------------------
+dyn_N: 10
+
+# Qe weights = (EE pos, EE ori)
+dyn_pos: [1, 1, 1]
+dyn_ori: [1, 1, 1]
+
+# Qs weights = q_smooth
+dyn_Qs: 0.01
+
+# Qef weights = (EE pos, EE ori)
+dyn_pos_f: [1, 1, 1]
+dyn_ori_f: [1, 1, 1]
+
+# Qsf weights = q_smooth
+dyn_Qsf: 0.01
+
+# R weights = tau (1e-9)
+dyn_R: 0.000000001
+
+# -------------------- [4] MPC (planning - Kin) --------------------
+skin_N: 50
+
+# Qe weights = (EE pos, EE ori)
+skin_pos: [1, 1, 1]
+skin_ori: [1, 1, 1]
+
+# Qs weights = q_smooth
+skin_Qs: 0.01
+
+# Qef weights = (EE pos, EE ori)
+skin_pos_f: [1, 1, 1]
+skin_ori_f: [1, 1, 1]
+
+# Qsf weights = q_smooth
+skin_Qsf: 10
+
+# R weights = acceleration (1e-9)
+skin_R: 0.000000001
+
+# [Novelty] Replusion (larger Kshape => relax more)
+skin_Kshape: 0
+# skin_Kshape: 15
+skin_Kstiff: 1
+skin_isFull: 0
+
+# -------------------- [5] MPC (tracking - Kin) --------------------
+kin_N: 10
+
+# Qe weights = (EE pos, EE ori)
+kin_pos: [1, 1, 1]
+kin_ori: [1, 1, 1]
+
+# Qef weights = (EE pos, EE ori)
+kin_pos_f: [3, 3, 3]
+kin_ori_f: [3, 3, 3]
+
+# R weights = vel
+kin_R: 0.001
+
+# --------------------------- [6] IK ---------------------------
+
+# Qe weights = (EE pos, EE ori)
+ik_pos: [1, 1, 1]
+ik_ori: [1, 1, 1]
+
+# Qs weights = lambda
+ik_Qs: 0.1
+
+# ------------------------- GM observer -------------------------
+
+# match to control frequency
+k_filter: 5.
+
+# threshold (N.m)
+tau_ext: [3, 3, 3, 3, 3, 3, 3]  # 3: min value for motion
+
+# max contact force (N)
+force_max: 20.
+
+# print contact information
+if_print_ext: 0
+
+# ------------------------- PD (joint) -------------------------
+
+# acceleration (inner layer)
+kpAcc: [200, 200, 200, 200, 200, 200, 200]
+kdAcc: [10, 10, 10, 10, 10, 10, 10]
+
+# joint tracking (outer layer)
+kpJoint_sim: [10, 10, 10, 10, 10, 10, 10] # sim
+kdJoint_sim: [2, 2, 2, 2, 2, 2, 2]
+
+kpJoint_hw: [50, 50, 50, 50, 50, 50, 50]  # hw
+kdJoint_hw: [5, 5, 5, 5, 5, 5, 5]
+
+# ------------------------- PD (task) -------------------------
+if_safe_contact: 0
+return_time: 5
+
+# task-space acceleration (inner layer)
+Ktask: [500, 500, 500, 0, 0, 0]
+Dtask: [100, 100, 100, 100, 100, 100]

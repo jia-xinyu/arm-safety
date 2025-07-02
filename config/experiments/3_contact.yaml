@@ -1,0 +1,17 @@
+# [ICRA 2025] Unkown contacts (human push)
+
+force_c: [10, 0, 0]       # X axis, link2
+name_c:  "panda_link2"
+pos_c: [0, 0.0, 0.5]      # position in world frame
+time_c: 1                 # time
+
+# force_c: [0, -20, 0]      # Y axis, link4
+# name_c:  "panda_link4"
+# pos_c: [0.1, 0.05, 0.5]   # position in world frame
+# time_c: 1                 # time
+
+q_0: [-30, 30, 0, -100, 0, 130, -80]
+q_1: [30, 30, 0, -100, 0, 130, -10]
+q_2: [-30, 30, 0, -100, 0, 130, -80]
+t_1: 10
+t_2: 10

@@ -32,9 +32,11 @@
 *.out
 *.app
 
+# Log files
+*.csv
+
 build
 devel
-log/data
 .catkin_tools
 .vscode
 __pycache__
