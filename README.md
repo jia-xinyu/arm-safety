@@ -103,21 +103,23 @@ rosrun arm-safety test_common
 If you find this repo useful, please cite:
 ```bibtex
 @inproceedings{jia2025safety,
-    author={Jia, Xinyu and Wang, Wenxin and Yang, Jun and Pan, Yongping and Yu, Haoyong},
-    booktitle={2025 IEEE International Conference on Robotics and Automation (ICRA)},
-    title={Multi-layered Safety of Redundant Robot Manipulators via Task-oriented Planning and Control},
-    year={2025}
-}
+  author={Jia, Xinyu and Wang, Wenxin and Yang, Jun and Pan, Yongping and Yu, Haoyong},
+  booktitle={2025 IEEE International Conference on Robotics and Automation (ICRA)}, 
+  title={Multi-Layered Safety of Redundant Robot Manipulators Via Task-Oriented Planning and Control}, 
+  address={Atlanta, GA, USA},
+  year={2025},
+  volume={},
+  number={},
+  pages={14338-14344}}
 ```
 or
 ```bibtex
 @article{jia2025admm,
-    author={Jia, Xinyu and Wang, Wenxin and Yang, Jun and Pan, Yongping and Yu, Haoyong},
-    journal={IEEE Robotics and Automation Letters}, 
-    title={ToMPC: Task-Oriented Model Predictive Control via ADMM for Safe Robotic Manipulation}, 
-    year={2025},
-    volume={10},
-    number={8},
-    pages={7939-7946}
-}
+  author={Jia, Xinyu and Wang, Wenxin and Yang, Jun and Pan, Yongping and Yu, Haoyong},
+  journal={IEEE Robotics and Automation Letters}, 
+  title={ToMPC: Task-Oriented Model Predictive Control via ADMM for Safe Robotic Manipulation}, 
+  year={2025},
+  volume={10},
+  number={8},
+  pages={7939-7946}}
 ```
