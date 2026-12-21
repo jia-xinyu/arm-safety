@@ -1,0 +1,10 @@
+<launch>
+  <!-- Headless replacement for launch/demo_gazebo.launch: Panda Gazebo simulator without the
+       Gazebo client and without RViz (the upstream file always starts RViz). The simulator's
+       trajectory/gripper action servers are not used by arm-safety and need MoveIt: left out. -->
+  <include file="$(find panda_gazebo)/launch/panda_world.launch">
+    <arg name="gui" value="false" />
+    <arg name="headless" value="true" />
+    <arg name="use_custom_action_servers" value="false" />
+  </include>
+</launch>
